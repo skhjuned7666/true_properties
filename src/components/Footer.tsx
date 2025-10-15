@@ -83,16 +83,10 @@ const Footer = () => {
             <Box sx={{ display: "flex", gap: { xs: 1, sm: 1.5 } }}>
               <IconButton
                 sx={{
-                  backgroundColor:
-                    theme.palette.mode === "dark"
-                      ? "rgba(255, 255, 255, 0.1)"
-                      : "rgba(0, 0, 0, 0.04)",
+                  backgroundColor: "rgba(0, 0, 0, 0.04)",
                   color: "text.primary",
                   "&:hover": {
-                    backgroundColor:
-                      theme.palette.mode === "dark"
-                        ? "rgba(255, 255, 255, 0.2)"
-                        : "rgba(0, 0, 0, 0.08)",
+                    backgroundColor: "rgba(0, 0, 0, 0.08)",
                   },
                   width: { xs: 36, sm: 40 },
                   height: { xs: 36, sm: 40 },
@@ -101,16 +95,10 @@ const Footer = () => {
               </IconButton>
               <IconButton
                 sx={{
-                  backgroundColor:
-                    theme.palette.mode === "dark"
-                      ? "rgba(255, 255, 255, 0.1)"
-                      : "rgba(0, 0, 0, 0.04)",
+                  backgroundColor: "rgba(0, 0, 0, 0.04)",
                   color: "text.primary",
                   "&:hover": {
-                    backgroundColor:
-                      theme.palette.mode === "dark"
-                        ? "rgba(255, 255, 255, 0.2)"
-                        : "rgba(0, 0, 0, 0.08)",
+                    backgroundColor: "rgba(0, 0, 0, 0.08)",
                   },
                   width: { xs: 36, sm: 40 },
                   height: { xs: 36, sm: 40 },
@@ -119,16 +107,10 @@ const Footer = () => {
               </IconButton>
               <IconButton
                 sx={{
-                  backgroundColor:
-                    theme.palette.mode === "dark"
-                      ? "rgba(255, 255, 255, 0.1)"
-                      : "rgba(0, 0, 0, 0.04)",
+                  backgroundColor: "rgba(0, 0, 0, 0.04)",
                   color: "text.primary",
                   "&:hover": {
-                    backgroundColor:
-                      theme.palette.mode === "dark"
-                        ? "rgba(255, 255, 255, 0.2)"
-                        : "rgba(0, 0, 0, 0.08)",
+                    backgroundColor: "rgba(0, 0, 0, 0.08)",
                   },
                   width: { xs: 36, sm: 40 },
                   height: { xs: 36, sm: 40 },
@@ -137,16 +119,10 @@ const Footer = () => {
               </IconButton>
               <IconButton
                 sx={{
-                  backgroundColor:
-                    theme.palette.mode === "dark"
-                      ? "rgba(255, 255, 255, 0.1)"
-                      : "rgba(0, 0, 0, 0.04)",
+                  backgroundColor: "rgba(0, 0, 0, 0.04)",
                   color: "text.primary",
                   "&:hover": {
-                    backgroundColor:
-                      theme.palette.mode === "dark"
-                        ? "rgba(255, 255, 255, 0.2)"
-                        : "rgba(0, 0, 0, 0.08)",
+                    backgroundColor: "rgba(0, 0, 0, 0.08)",
                   },
                   width: { xs: 36, sm: 40 },
                   height: { xs: 36, sm: 40 },

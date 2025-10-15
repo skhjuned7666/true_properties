@@ -10,34 +10,74 @@ import {
   Button,
   useTheme,
   useMediaQuery,
+  Card,
+  CardContent,
+  Snackbar,
+  Alert,
 } from "@mui/material";
-import { Search } from "@mui/icons-material";
+import { Search, Home, LocationOn, AttachMoney } from "@mui/icons-material";
+import { propertyService } from "../services/propertyService";
 
 const HeroSection = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [searchParams, setSearchParams] = useState({
+    location: "",
+    propertyType: "any",
+    minPrice: "",
+    maxPrice: "",
+    bedrooms: "any",
+  });
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  });
 
-  // Define gradient colors based on theme mode
-  const getGradient = () => {
-    if (theme.palette.mode === "dark") {
-      return {
-        xs: "linear-gradient(to bottom, #0d47a1, #4a148c)",
-        md: "linear-gradient(to right, #0d47a1, #4a148c)",
-      };
+  const handleSearch = async () => {
+    try {
+      // Example of how to use the search API
+      const results = await propertyService.searchProperties(searchParams);
+      console.log("Search results:", results);
+      setSnackbar({
+        open: true,
+        message: `Found ${results.length} properties matching your search! Check the console for details.`,
+        severity: "success",
+      });
+      // In a real implementation, you would navigate to search results page
+      // or update the property listings with the search results
+    } catch (error: any) {
+      console.error("Search error:", error);
+      setSnackbar({
+        open: true,
+        message: `Search failed: ${
+          error.response?.data?.errors?.[0] ||
+          error.message ||
+          "Please try again."
+        }`,
+        severity: "error",
+      });
     }
-    return {
-      xs: "linear-gradient(to bottom, #e3f2fd, #f3e5f5)",
-      md: "linear-gradient(to right, #e3f2fd, #f3e5f5)",
-    };
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setSearchParams((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
   };
 
   return (
     <Box
       id='home'
       sx={{
-        background: getGradient(),
-        py: { xs: 4, sm: 6, md: 8 },
+        py: { xs: 4, sm: 6, md: 20 },
         px: { xs: 2, sm: 3, md: 4 },
+        backgroundColor: "background.default",
       }}>
       <Box sx={{ maxWidth: "xl", mx: "auto" }}>
         <Box
@@ -64,7 +104,7 @@ const HeroSection = () => {
                 mb: { xs: 2, sm: 3 },
                 textAlign: { xs: "center", md: "left" },
               }}>
-              Find Your Dream{" "}
+              Find Your Perfect{" "}
               <Box component='span' sx={{ color: "primary.main" }}>
                 Home
               </Box>
@@ -77,135 +117,179 @@ const HeroSection = () => {
                 mb: { xs: 3, sm: 4 },
                 textAlign: { xs: "center", md: "left" },
               }}>
-              Discover the perfect property that matches your lifestyle and
-              budget
+              Discover dream properties tailored to your lifestyle and budget
             </Typography>
 
-            {/* Search Form */}
-            <Box
+            {/* Search Card */}
+            <Card
               sx={{
-                backgroundColor: "background.paper",
-                borderRadius: 2,
-                boxShadow: 3,
-                p: { xs: 2, sm: 3 },
+                borderRadius: 3,
+                boxShadow: 4,
                 mb: { xs: 3, sm: 4 },
+                backgroundColor: "background.paper",
+                border: "1px solid",
+                borderColor: "divider",
               }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: { xs: 1.5, sm: 2 },
-                  flexDirection: { xs: "column", sm: "row" },
-                }}>
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Box
                   sx={{
-                    flex: { sm: "1 1 300px" },
-                    minWidth: { xs: "100%", sm: 200 },
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: { xs: 1.5, sm: 2 },
+                    flexDirection: { xs: "column", sm: "row" },
                   }}>
-                  <TextField
-                    fullWidth
-                    label='Location'
-                    placeholder='City, neighborhood, or address'
-                    variant='outlined'
-                    size={isMobile ? "small" : "medium"}
-                  />
-                </Box>
-                <Box
-                  sx={{
-                    flex: { sm: "1 1 200px" },
-                    minWidth: { xs: "100%", sm: 150 },
-                  }}>
-                  <FormControl fullWidth size={isMobile ? "small" : "medium"}>
-                    <InputLabel>Property Type</InputLabel>
-                    <Select label='Property Type' defaultValue='any'>
-                      <MenuItem value='any'>Any Type</MenuItem>
-                      <MenuItem value='house'>House</MenuItem>
-                      <MenuItem value='apartment'>Apartment</MenuItem>
-                      <MenuItem value='condo'>Condo</MenuItem>
-                      <MenuItem value='townhouse'>Townhouse</MenuItem>
-                    </Select>
-                  </FormControl>
-                </Box>
-                <Box
-                  sx={{
-                    flex: { sm: "1 1 150px" },
-                    minWidth: { xs: "100%", sm: 120 },
-                  }}>
-                  <Button
-                    fullWidth
-                    variant='contained'
-                    startIcon={<Search />}
+                  <Box
                     sx={{
-                      height: "100%",
-                      backgroundColor: "primary.main",
-                      "&:hover": {
-                        backgroundColor: "primary.dark",
-                      },
-                    }}
-                    size={isMobile ? "small" : "medium"}>
-                    Search
-                  </Button>
+                      flex: { sm: "1 1 300px" },
+                      minWidth: { xs: "100%", sm: 200 },
+                    }}>
+                    <TextField
+                      fullWidth
+                      label='Location'
+                      placeholder='City, neighborhood, or address'
+                      variant='outlined'
+                      size={isMobile ? "small" : "medium"}
+                      value={searchParams.location}
+                      onChange={(e) =>
+                        handleInputChange("location", e.target.value)
+                      }
+                      InputProps={{
+                        startAdornment: (
+                          <LocationOn sx={{ mr: 1, color: "primary.main" }} />
+                        ),
+                      }}
+                    />
+                  </Box>
+                  <Box
+                    sx={{
+                      flex: { sm: "1 1 200px" },
+                      minWidth: { xs: "100%", sm: 150 },
+                    }}>
+                    <FormControl fullWidth size={isMobile ? "small" : "medium"}>
+                      <InputLabel>Property Type</InputLabel>
+                      <Select
+                        label='Property Type'
+                        value={searchParams.propertyType}
+                        onChange={(e) =>
+                          handleInputChange(
+                            "propertyType",
+                            e.target.value as string
+                          )
+                        }>
+                        <MenuItem value='any'>Any Type</MenuItem>
+                        <MenuItem value='house'>House</MenuItem>
+                        <MenuItem value='apartment'>Apartment</MenuItem>
+                        <MenuItem value='condo'>Condo</MenuItem>
+                        <MenuItem value='townhouse'>Townhouse</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </Box>
+                  <Box
+                    sx={{
+                      flex: { sm: "1 1 150px" },
+                      minWidth: { xs: "100%", sm: 120 },
+                    }}>
+                    <Button
+                      fullWidth
+                      variant='contained'
+                      startIcon={<Search />}
+                      onClick={handleSearch}
+                      sx={{
+                        height: "100%",
+                        backgroundColor: "primary.main",
+                        color: "white",
+                        "&:hover": {
+                          backgroundColor: "primary.dark",
+                          boxShadow: 2,
+                        },
+                        fontWeight: "bold",
+                        fontSize: { xs: "0.875rem", sm: "1rem" },
+                      }}
+                      size={isMobile ? "small" : "medium"}>
+                      Search
+                    </Button>
+                  </Box>
                 </Box>
-              </Box>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: { xs: 1.5, sm: 2 },
-                  mt: { xs: 1.5, sm: 2 },
-                  flexDirection: { xs: "column", sm: "row" },
-                }}>
                 <Box
                   sx={{
-                    flex: { sm: "1 1 200px" },
-                    minWidth: { xs: "100%", sm: 150 },
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: { xs: 1.5, sm: 2 },
+                    mt: { xs: 1.5, sm: 2 },
+                    flexDirection: { xs: "column", sm: "row" },
                   }}>
-                  <FormControl fullWidth size={isMobile ? "small" : "medium"}>
-                    <InputLabel>Price Range</InputLabel>
-                    <Select label='Price Range' defaultValue='any'>
-                      <MenuItem value='any'>Any Price</MenuItem>
-                      <MenuItem value='0-100k'>$0 - $100,000</MenuItem>
-                      <MenuItem value='100k-300k'>$100,000 - $300,000</MenuItem>
-                      <MenuItem value='300k-500k'>$300,000 - $500,000</MenuItem>
-                      <MenuItem value='500k+'>$500,000+</MenuItem>
-                    </Select>
-                  </FormControl>
+                  <Box
+                    sx={{
+                      flex: { sm: "1 1 200px" },
+                      minWidth: { xs: "100%", sm: 150 },
+                    }}>
+                    <TextField
+                      fullWidth
+                      label='Min Price'
+                      placeholder='$0'
+                      variant='outlined'
+                      size={isMobile ? "small" : "medium"}
+                      value={searchParams.minPrice}
+                      onChange={(e) =>
+                        handleInputChange("minPrice", e.target.value)
+                      }
+                      InputProps={{
+                        startAdornment: (
+                          <AttachMoney sx={{ mr: 1, color: "primary.main" }} />
+                        ),
+                      }}
+                    />
+                  </Box>
+                  <Box
+                    sx={{
+                      flex: { sm: "1 1 200px" },
+                      minWidth: { xs: "100%", sm: 150 },
+                    }}>
+                    <TextField
+                      fullWidth
+                      label='Max Price'
+                      placeholder='Any'
+                      variant='outlined'
+                      size={isMobile ? "small" : "medium"}
+                      value={searchParams.maxPrice}
+                      onChange={(e) =>
+                        handleInputChange("maxPrice", e.target.value)
+                      }
+                      InputProps={{
+                        startAdornment: (
+                          <AttachMoney sx={{ mr: 1, color: "primary.main" }} />
+                        ),
+                      }}
+                    />
+                  </Box>
+                  <Box
+                    sx={{
+                      flex: { sm: "1 1 150px" },
+                      minWidth: { xs: "100%", sm: 120 },
+                    }}>
+                    <FormControl fullWidth size={isMobile ? "small" : "medium"}>
+                      <InputLabel>Bedrooms</InputLabel>
+                      <Select
+                        label='Bedrooms'
+                        value={searchParams.bedrooms}
+                        onChange={(e) =>
+                          handleInputChange(
+                            "bedrooms",
+                            e.target.value as string
+                          )
+                        }>
+                        <MenuItem value='any'>Any</MenuItem>
+                        <MenuItem value='1'>1</MenuItem>
+                        <MenuItem value='2'>2</MenuItem>
+                        <MenuItem value='3'>3</MenuItem>
+                        <MenuItem value='4+'>4+</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </Box>
                 </Box>
-                <Box
-                  sx={{
-                    flex: { sm: "1 1 150px" },
-                    minWidth: { xs: "100%", sm: 120 },
-                  }}>
-                  <FormControl fullWidth size={isMobile ? "small" : "medium"}>
-                    <InputLabel>Bedrooms</InputLabel>
-                    <Select label='Bedrooms' defaultValue='any'>
-                      <MenuItem value='any'>Any</MenuItem>
-                      <MenuItem value='1'>1</MenuItem>
-                      <MenuItem value='2'>2</MenuItem>
-                      <MenuItem value='3'>3</MenuItem>
-                      <MenuItem value='4+'>4+</MenuItem>
-                    </Select>
-                  </FormControl>
-                </Box>
-                <Box
-                  sx={{
-                    flex: { sm: "1 1 150px" },
-                    minWidth: { xs: "100%", sm: 120 },
-                  }}>
-                  <FormControl fullWidth size={isMobile ? "small" : "medium"}>
-                    <InputLabel>Bathrooms</InputLabel>
-                    <Select label='Bathrooms' defaultValue='any'>
-                      <MenuItem value='any'>Any</MenuItem>
-                      <MenuItem value='1'>1</MenuItem>
-                      <MenuItem value='2'>2</MenuItem>
-                      <MenuItem value='3'>3</MenuItem>
-                      <MenuItem value='4+'>4+</MenuItem>
-                    </Select>
-                  </FormControl>
-                </Box>
-              </Box>
-            </Box>
+              </CardContent>
+            </Card>
 
             {/* Stats */}
             <Box
@@ -214,59 +298,91 @@ const HeroSection = () => {
                 gap: { xs: 1, sm: 2 },
                 flexDirection: { xs: "column", sm: "row" },
               }}>
-              <Box sx={{ flex: 1, textAlign: { xs: "center", sm: "left" } }}>
-                <Typography
-                  variant='h4'
+              <Box
+                sx={{
+                  flex: 1,
+                  textAlign: { xs: "center", sm: "left" },
+                  p: 2,
+                  backgroundColor: "background.paper",
+                  borderRadius: 2,
+                  boxShadow: 1,
+                  border: "1px solid",
+                  borderColor: "divider",
+                }}>
+                <Box
                   sx={{
-                    fontWeight: "bold",
-                    color: "text.primary",
-                    fontSize: { xs: "1.5rem", sm: "2rem" },
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: { xs: "center", sm: "flex-start" },
                   }}>
-                  10K+
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "text.secondary",
-                    fontSize: { xs: "0.875rem", sm: "1rem" },
-                  }}>
-                  Properties
-                </Typography>
+                  <Home
+                    sx={{ color: "primary.main", mr: 1, fontSize: "1.5rem" }}
+                  />
+                  <Box>
+                    <Typography
+                      variant='h4'
+                      sx={{
+                        fontWeight: "bold",
+                        color: "text.primary",
+                        fontSize: { xs: "1.5rem", sm: "2rem" },
+                      }}>
+                      12K+
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: "text.secondary",
+                        fontSize: { xs: "0.875rem", sm: "1rem" },
+                      }}>
+                      Properties
+                    </Typography>
+                  </Box>
+                </Box>
               </Box>
-              <Box sx={{ flex: 1, textAlign: { xs: "center", sm: "left" } }}>
-                <Typography
-                  variant='h4'
+              <Box
+                sx={{
+                  flex: 1,
+                  textAlign: { xs: "center", sm: "left" },
+                  p: 2,
+                  backgroundColor: "background.paper",
+                  borderRadius: 2,
+                  boxShadow: 1,
+                  border: "1px solid",
+                  borderColor: "divider",
+                }}>
+                <Box
                   sx={{
-                    fontWeight: "bold",
-                    color: "text.primary",
-                    fontSize: { xs: "1.5rem", sm: "2rem" },
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: { xs: "center", sm: "flex-start" },
                   }}>
-                  5K+
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "text.secondary",
-                    fontSize: { xs: "0.875rem", sm: "1rem" },
-                  }}>
-                  Happy Clients
-                </Typography>
-              </Box>
-              <Box sx={{ flex: 1, textAlign: { xs: "center", sm: "left" } }}>
-                <Typography
-                  variant='h4'
-                  sx={{
-                    fontWeight: "bold",
-                    color: "text.primary",
-                    fontSize: { xs: "1.5rem", sm: "2rem" },
-                  }}>
-                  50+
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "text.secondary",
-                    fontSize: { xs: "0.875rem", sm: "1rem" },
-                  }}>
-                  Agents
-                </Typography>
+                  <Box
+                    sx={{
+                      backgroundColor: "primary.main",
+                      borderRadius: "50%",
+                      p: 1,
+                      mr: 1,
+                    }}>
+                    <Home sx={{ color: "white", fontSize: "1rem" }} />
+                  </Box>
+                  <Box>
+                    <Typography
+                      variant='h4'
+                      sx={{
+                        fontWeight: "bold",
+                        color: "text.primary",
+                        fontSize: { xs: "1.5rem", sm: "2rem" },
+                      }}>
+                      8K+
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: "text.secondary",
+                        fontSize: { xs: "0.875rem", sm: "1rem" },
+                      }}>
+                      Happy Clients
+                    </Typography>
+                  </Box>
+                </Box>
               </Box>
             </Box>
           </Box>
@@ -279,69 +395,62 @@ const HeroSection = () => {
               display: "block",
               order: { xs: 1, md: 2 },
             }}>
-            <Box sx={{ position: "relative" }}>
+            <Box
+              sx={{
+                position: "relative",
+                borderRadius: 3,
+                overflow: "hidden",
+                boxShadow: 4,
+              }}>
               <Box
                 component='img'
-                src='https://picsum.photos/seed/realestate/600/400'
+                src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=500&q=80'
                 alt='Luxury House'
                 sx={{
                   width: "100%",
-                  height: { xs: 250, sm: 300, md: 384 },
+                  height: { xs: 300, sm: 400, md: 500 },
                   objectFit: "cover",
-                  borderRadius: 2,
-                  boxShadow: 3,
                 }}
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.src =
-                    "https://placehold.co/600x400/cccccc/969696?text=Hero+Image";
+                    "https://placehold.co/600x500/F5E7DE/333333?text=Modern+House";
                 }}
               />
               <Box
                 sx={{
                   position: "absolute",
-                  bottom: { xs: -16, sm: -20, md: -24 },
-                  left: { xs: "50%", md: -24 },
-                  transform: { xs: "translateX(-50%)", md: "none" },
+                  bottom: { xs: 16, sm: 24, md: 32 },
+                  left: { xs: 16, sm: 24, md: 32 },
+                  right: { xs: 16, sm: 24, md: 32 },
                   backgroundColor: "background.paper",
                   borderRadius: 2,
                   boxShadow: 3,
                   p: { xs: 1.5, sm: 2 },
-                  width: { xs: 200, sm: 220, md: 256 },
-                  textAlign: "left",
                 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Box
                     sx={{
-                      backgroundColor: "success.light",
+                      backgroundColor: "primary.main",
                       borderRadius: "50%",
                       p: { xs: 0.5, sm: 1 },
                       mr: { xs: 1, sm: 2 },
                     }}>
-                    <Box
-                      component='img'
-                      src='https://picsum.photos/seed/villa/100/100'
-                      alt='Luxury Villa'
+                    <Home
                       sx={{
-                        width: { xs: 48, sm: 64 },
-                        height: { xs: 48, sm: 64 },
-                        objectFit: "cover",
-                        borderRadius: 1,
-                      }}
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src =
-                          "https://placehold.co/100x100/cccccc/969696?text=Villa";
+                        color: "white",
+                        fontSize: { xs: "1.5rem", sm: "2rem" },
                       }}
                     />
                   </Box>
-                  <Box>
+                  <Box sx={{ flex: 1 }}>
                     <Typography
                       sx={{
-                        fontWeight: "semibold",
+                        fontWeight: "bold",
                         fontSize: { xs: "0.875rem", sm: "1rem" },
+                        color: "text.primary",
                       }}>
-                      Luxury Villa
+                      Modern Family Home
                     </Typography>
                     <Typography
                       sx={{
@@ -351,22 +460,35 @@ const HeroSection = () => {
                       }}>
                       California, USA
                     </Typography>
-                    <Typography
-                      sx={{
-                        fontWeight: "bold",
-                        color: "primary.main",
-                        fontSize: { xs: "1rem", sm: "1.25rem" },
-                        mt: 0.5,
-                      }}>
-                      $1.2M
-                    </Typography>
                   </Box>
+                  <Typography
+                    sx={{
+                      fontWeight: "bold",
+                      color: "primary.main",
+                      fontSize: { xs: "1rem", sm: "1.25rem" },
+                    }}>
+                    $1.2M
+                  </Typography>
                 </Box>
               </Box>
             </Box>
           </Box>
         </Box>
       </Box>
+
+      {/* Snackbar for search feedback */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={6000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}>
+        <Alert
+          onClose={handleCloseSnackbar}
+          severity={snackbar.severity as any}
+          sx={{ width: "100%" }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };

@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import {
   Typography,
   Button,
@@ -5,87 +6,95 @@ import {
   Box,
   Card,
   CardContent,
+  CircularProgress,
 } from "@mui/material";
 import { Favorite, Bathtub, Bed, SquareFoot } from "@mui/icons-material";
+import { propertyService } from "../services/propertyService";
 
-// Mock property data
-const properties = [
-  {
-    id: 1,
-    title: "Modern Apartment",
-    location: "New York, NY",
-    price: "$450,000",
-    type: "Apartment",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: "1200 sqft",
-    isFeatured: true,
-  },
-  {
-    id: 2,
-    title: "Luxury Villa",
-    location: "Los Angeles, CA",
-    price: "$1,200,000",
-    type: "Villa",
-    bedrooms: 4,
-    bathrooms: 3,
-    area: "3500 sqft",
-    isFeatured: true,
-  },
-  {
-    id: 3,
-    title: "Cozy Cottage",
-    location: "Austin, TX",
-    price: "$320,000",
-    type: "Cottage",
-    bedrooms: 3,
-    bathrooms: 2,
-    area: "1800 sqft",
-    isFeatured: false,
-  },
-  {
-    id: 4,
-    title: "Downtown Loft",
-    location: "Chicago, IL",
-    price: "$650,000",
-    type: "Loft",
-    bedrooms: 1,
-    bathrooms: 1,
-    area: "900 sqft",
-    isFeatured: false,
-  },
-  {
-    id: 5,
-    title: "Suburban House",
-    location: "Miami, FL",
-    price: "$780,000",
-    type: "House",
-    bedrooms: 3,
-    bathrooms: 2,
-    area: "2200 sqft",
-    isFeatured: true,
-  },
-  {
-    id: 6,
-    title: "Waterfront Condo",
-    location: "Seattle, WA",
-    price: "$950,000",
-    type: "Condo",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: "1500 sqft",
-    isFeatured: false,
-  },
-];
-
-// Function to generate image URLs based on property type
-const getPropertyImageUrl = (property: any) => {
-  // Using Picsum.photos as a more reliable alternative to Unsplash for testing
-  const seed = property.id * 100;
-  return `https://picsum.photos/seed/${seed}/600/400`;
-};
+// Define property type to match our transformed Unsplash data
+interface Property {
+  id: string;
+  title: string;
+  location: string;
+  price: string;
+  type: string;
+  bedrooms: number;
+  bathrooms: number;
+  area: string;
+  isFeatured: boolean;
+  imageUrl: string;
+  user?: string;
+}
 
 const PropertyListings = () => {
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Fetch properties when component mounts
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        setLoading(true);
+        console.log("Fetching properties...");
+        // Fetch real data from Unsplash API
+        const data = await propertyService.getFeaturedProperties();
+        console.log("Fetched properties:", data);
+        setProperties(data);
+        setError(null);
+      } catch (err: any) {
+        console.error("Error fetching properties:", err);
+        setError(
+          `Failed to load properties: ${
+            err.response?.data?.errors?.[0] ||
+            err.message ||
+            "Please try again later."
+          }`
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperties();
+  }, []);
+
+  if (loading) {
+    return (
+      <Box
+        id='properties'
+        sx={{
+          py: { xs: 6, sm: 7, md: 8 },
+          px: { xs: 2, sm: 3, md: 4 },
+          backgroundColor: "background.default",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "400px",
+        }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (error) {
+    return (
+      <Box
+        id='properties'
+        sx={{
+          py: { xs: 6, sm: 7, md: 8 },
+          px: { xs: 2, sm: 3, md: 4 },
+          backgroundColor: "background.default",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "400px",
+        }}>
+        <Typography color='error'>{error}</Typography>
+      </Box>
+    );
+  }
+
   return (
     <Box
       id='properties'
@@ -225,7 +234,7 @@ const PropertyListings = () => {
               <Box sx={{ position: "relative" }}>
                 <Box
                   component='img'
-                  src={getPropertyImageUrl(property)}
+                  src={property.imageUrl}
                   alt={property.title}
                   sx={{
                     width: "100%",
@@ -234,9 +243,10 @@ const PropertyListings = () => {
                     borderRadius: "8px 8px 0 0",
                   }}
                   onError={(e) => {
+                    console.log("Image load error for:", property.imageUrl);
                     const target = e.target as HTMLImageElement;
                     target.src =
-                      "https://placehold.co/600x400/cccccc/969696?text=Property+Image";
+                      "https://placehold.co/600x400/F5E7DE/333333?text=Property+Image";
                   }}
                 />
                 <Box sx={{ position: "absolute", top: 1, right: 1 }}>

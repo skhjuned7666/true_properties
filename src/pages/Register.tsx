@@ -16,6 +16,7 @@ import {
   Facebook,
   Visibility,
   VisibilityOff,
+  Settings as SettingsIcon,
 } from "@mui/icons-material";
 
 const Register = ({
@@ -141,6 +142,7 @@ const Register = ({
         justifyContent: "center",
         backgroundColor: "grey.50",
         py: 4,
+        position: "relative",
       }}>
       <Box
         sx={{
@@ -209,30 +211,21 @@ const Register = ({
 
         <Divider sx={{ my: 3 }}>or</Divider>
 
-        <Box component='form' onSubmit={handleSubmit} sx={{ mt: 2 }}>
-          <Box sx={{ display: "flex", gap: 2 }}>
+        <Box component='form' onSubmit={handleSubmit}>
+          <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
             <TextField
-              margin='normal'
-              required
               fullWidth
-              id='firstName'
               label='First Name'
-              name='firstName'
-              autoComplete='given-name'
-              autoFocus
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
+              required
             />
             <TextField
-              margin='normal'
-              required
               fullWidth
-              id='lastName'
               label='Last Name'
-              name='lastName'
-              autoComplete='family-name'
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
+              required
             />
           </Box>
           <TextField
@@ -254,7 +247,6 @@ const Register = ({
             label='Password'
             type={showPassword ? "text" : "password"}
             id='password'
-            autoComplete='new-password'
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             InputProps={{
@@ -277,13 +269,12 @@ const Register = ({
             label='Confirm Password'
             type={showConfirmPassword ? "text" : "password"}
             id='confirmPassword'
-            autoComplete='new-password'
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             InputProps={{
               endAdornment: (
                 <IconButton
-                  aria-label='toggle password visibility'
+                  aria-label='toggle confirm password visibility'
                   onClick={handleClickShowConfirmPassword}
                   onMouseDown={handleMouseDownPassword}
                   edge='end'>
@@ -295,20 +286,19 @@ const Register = ({
           <FormControlLabel
             control={
               <Checkbox
-                value='allowExtraEmails'
-                color='primary'
                 checked={agreeToTerms}
                 onChange={(e) => setAgreeToTerms(e.target.checked)}
+                color='primary'
               />
             }
             label={
-              <Typography variant='body2' sx={{ fontSize: "0.875rem" }}>
+              <Typography variant='body2'>
                 I agree to the{" "}
-                <Link href='#' variant='body2'>
+                <Link href='#' sx={{ color: "primary.main" }}>
                   Terms of Service
                 </Link>{" "}
                 and{" "}
-                <Link href='#' variant='body2'>
+                <Link href='#' sx={{ color: "primary.main" }}>
                   Privacy Policy
                 </Link>
               </Typography>
@@ -321,6 +311,7 @@ const Register = ({
             variant='contained'
             sx={{
               mt: 3,
+              mb: 2,
               py: 1.5,
               backgroundColor: "primary.main",
               "&:hover": {
@@ -329,20 +320,52 @@ const Register = ({
             }}>
             Sign Up
           </Button>
-          <Box sx={{ textAlign: "center", mt: 3 }}>
-            <Typography sx={{ color: "text.secondary" }}>
+          <Box sx={{ textAlign: "center" }}>
+            <Typography variant='body2' sx={{ color: "text.secondary" }}>
               Already have an account?{" "}
               <Link
                 component='button'
                 variant='body2'
                 onClick={onNavigateToSignIn}
-                sx={{ cursor: "pointer" }}>
+                sx={{ color: "primary.main" }}>
                 Sign in
               </Link>
             </Typography>
           </Box>
         </Box>
       </Box>
+
+      {/* Fixed Settings Icon */}
+      <IconButton
+        onClick={() => {
+          // Navigate to settings page
+          window.location.hash = "#/settings";
+          window.location.reload();
+        }}
+        sx={{
+          position: "fixed",
+          bottom: { xs: 16, sm: 24 },
+          right: { xs: 16, sm: 24 },
+          backgroundColor: "background.paper",
+          color: "primary.main",
+          width: { xs: 48, sm: 56 },
+          height: { xs: 48, sm: 56 },
+          borderRadius: "50%",
+          boxShadow: 3,
+          zIndex: 1000,
+          transition: "all 0.2s ease-in-out",
+          "&:hover": {
+            backgroundColor: "background.paper",
+            transform: "scale(1.1)",
+            boxShadow: 6,
+          },
+          "&:active": {
+            transform: "scale(1.05)",
+          },
+          cursor: "pointer",
+        }}>
+        <SettingsIcon sx={{ fontSize: { xs: 24, sm: 28 } }} />
+      </IconButton>
     </Box>
   );
 };

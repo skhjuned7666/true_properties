@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
-import { CssBaseline, Box, Typography } from "@mui/material";
+import {
+  CssBaseline,
+  Box,
+  Typography,
+  IconButton,
+  useTheme,
+} from "@mui/material";
+import { Settings as SettingsIcon } from "@mui/icons-material";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import PropertyListings from "./components/PropertyListings";
@@ -23,13 +30,6 @@ const createAppTheme = (mode: string) => {
       background: { default: "#f5f5f5", paper: "#ffffff" },
       text: { primary: "#000000", secondary: "#555555" },
     },
-    dark: {
-      primary: { main: "#90caf9" },
-      secondary: { main: "#f48fb1" },
-      background: { default: "#121212", paper: "#1e1e1e" },
-      text: { primary: "#ffffff", secondary: "#aaaaaa" },
-      divider: "rgba(255, 255, 255, 0.12)",
-    },
     colorful: {
       primary: { main: "#ff5722" },
       secondary: { main: "#ffeb3b" },
@@ -47,6 +47,13 @@ const createAppTheme = (mode: string) => {
       secondary: { main: "#00bcd4" },
       background: { default: "#e3f2fd", paper: "#ffffff" },
       text: { primary: "#0d47a1", secondary: "#1565c0" },
+    },
+    classic: {
+      primary: { main: "#F2BFA4" },
+      secondary: { main: "#D4A574" },
+      background: { default: "#F5E7DE", paper: "#ffffff" },
+      text: { primary: "#333333", secondary: "#666666" },
+      divider: "rgba(0, 0, 0, 0.12)",
     },
   };
 
@@ -95,7 +102,7 @@ function App() {
     phone: "+1 (555) 123-4567",
     address: "123 Main St, New York, NY 10001",
   });
-  const [themeMode, setThemeMode] = useState("light");
+  const [themeMode, setThemeMode] = useState("classic");
   const theme = createAppTheme(themeMode);
 
   // Function to navigate to different routes
@@ -180,6 +187,7 @@ function App() {
         sx={{
           backgroundColor: "background.default",
           color: "text.primary",
+          position: "relative",
         }}>
         {currentRoute === AppRoutes.HOME && (
           <Header
@@ -190,6 +198,34 @@ function App() {
         )}
         {renderCurrentPage()}
         {currentRoute === AppRoutes.HOME && <Footer />}
+
+        {/* Fixed Settings Icon */}
+        <IconButton
+          onClick={() => navigateTo(AppRoutes.SETTINGS)}
+          sx={{
+            position: "fixed",
+            bottom: { xs: 16, sm: 24 },
+            right: { xs: 16, sm: 24 },
+            backgroundColor: "background.paper",
+            color: "primary.main",
+            width: { xs: 28, sm: 36 },
+            height: { xs: 28, sm: 36 },
+            borderRadius: "50%",
+            boxShadow: 3,
+            zIndex: 1000,
+            transition: "all 0.2s ease-in-out",
+            "&:hover": {
+              backgroundColor: "background.paper",
+              transform: "scale(1.1)",
+              boxShadow: 6,
+            },
+            "&:active": {
+              transform: "scale(1.05)",
+            },
+            cursor: "pointer",
+          }}>
+          <SettingsIcon sx={{ fontSize: { xs: 24, sm: 28 } }} />
+        </IconButton>
       </Box>
     </ThemeProvider>
   );

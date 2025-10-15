@@ -13,7 +13,13 @@ import {
   IconButton,
   Tooltip,
 } from "@mui/material";
-import { Brightness4, Brightness7, ColorLens, Home } from "@mui/icons-material";
+import {
+  Brightness4,
+  Brightness7,
+  ColorLens,
+  Home,
+  Settings as SettingsIcon,
+} from "@mui/icons-material";
 
 const Settings = ({
   currentTheme,
@@ -38,11 +44,6 @@ const Settings = ({
       description: "Clean and bright interface",
     },
     {
-      value: "dark",
-      label: "Dark",
-      description: "Easy on the eyes in low light",
-    },
-    {
       value: "colorful",
       label: "Colorful",
       description: "Vibrant colors for a lively experience",
@@ -57,10 +58,15 @@ const Settings = ({
       label: "Ocean",
       description: "Calm blues and teals reminiscent of the sea",
     },
+    {
+      value: "classic",
+      label: "Classic",
+      description: "Warm and elegant color scheme",
+    },
   ];
 
   return (
-    <Box sx={{ minHeight: "100vh", py: 4 }}>
+    <Box sx={{ minHeight: "100vh", py: 4, position: "relative" }}>
       <Box sx={{ maxWidth: 1200, mx: "auto", px: 2 }}>
         <Box
           sx={{
@@ -163,13 +169,13 @@ const Settings = ({
                             backgroundColor:
                               theme.value === "light"
                                 ? "#ffffff"
-                                : theme.value === "dark"
-                                ? "#303030"
                                 : theme.value === "colorful"
                                 ? "#ff9800"
                                 : theme.value === "nature"
                                 ? "#8bc34a"
-                                : "#2196f3",
+                                : theme.value === "ocean"
+                                ? "#2196f3"
+                                : "#F5E7DE",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -183,10 +189,7 @@ const Settings = ({
                             variant='body2'
                             sx={{
                               color:
-                                theme.value === "dark" ||
-                                theme.value === "ocean"
-                                  ? "white"
-                                  : "black",
+                                theme.value === "ocean" ? "white" : "black",
                               fontWeight: "bold",
                               textAlign: "center",
                             }}>
@@ -247,15 +250,15 @@ const Settings = ({
                   <Button
                     variant='outlined'
                     startIcon={
-                      selectedTheme === "dark" ? (
+                      selectedTheme === "classic" ||
+                      selectedTheme === "nature" ||
+                      selectedTheme === "ocean" ? (
                         <Brightness7 />
                       ) : (
                         <Brightness4 />
                       )
                     }>
-                    {selectedTheme === "dark"
-                      ? "Switch to Light"
-                      : "Switch to Dark"}
+                    Toggle Theme
                   </Button>
                 </Box>
               </CardContent>
@@ -282,6 +285,38 @@ const Settings = ({
           </Box>
         </Box>
       </Box>
+
+      {/* Fixed Settings Icon */}
+      <IconButton
+        onClick={() => {
+          // Navigate to settings page
+          window.location.hash = "#/settings";
+          window.location.reload();
+        }}
+        sx={{
+          position: "fixed",
+          bottom: { xs: 16, sm: 24 },
+          right: { xs: 16, sm: 24 },
+          backgroundColor: "background.paper",
+          color: "primary.main",
+          width: { xs: 48, sm: 56 },
+          height: { xs: 48, sm: 56 },
+          borderRadius: "50%",
+          boxShadow: 3,
+          zIndex: 1000,
+          transition: "all 0.2s ease-in-out",
+          "&:hover": {
+            backgroundColor: "background.paper",
+            transform: "scale(1.1)",
+            boxShadow: 6,
+          },
+          "&:active": {
+            transform: "scale(1.05)",
+          },
+          cursor: "pointer",
+        }}>
+        <SettingsIcon sx={{ fontSize: { xs: 24, sm: 28 } }} />
+      </IconButton>
     </Box>
   );
 };

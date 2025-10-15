@@ -11,7 +11,6 @@ import {
   ListItemText,
   ListItemIcon,
   Box,
-  useTheme,
 } from "@mui/material";
 import {
   Menu as MenuIcon,
@@ -19,6 +18,7 @@ import {
   Search,
   Favorite,
   AccountCircle,
+  Settings as SettingsIcon,
 } from "@mui/icons-material";
 
 // Define the props interface
@@ -34,7 +34,6 @@ const Header = ({
   onSignOut,
 }: HeaderProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const theme = useTheme();
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -86,12 +85,11 @@ const Header = ({
     { text: "Home", icon: <Home />, target: "home" },
     { text: "Properties", icon: <Search />, target: "properties" },
     { text: "Favorites", icon: <Favorite />, target: "testimonials" },
-    { text: "Account", icon: <AccountCircle />, target: "footer" },
   ];
 
   const authItems = [
     { text: "Profile", icon: <AccountCircle />, target: "profile" },
-    { text: "Settings", icon: <AccountCircle />, target: "settings" },
+    { text: "Settings", icon: <SettingsIcon />, target: "settings" },
     { text: "My Properties", icon: <Search />, target: "properties" },
     { text: "Favorites", icon: <Favorite />, target: "testimonials" },
     { text: "Sign Out", icon: <AccountCircle />, target: "signout" },
@@ -130,10 +128,7 @@ const Header = ({
               mb: 1,
               borderRadius: 1,
               "&:hover": {
-                backgroundColor:
-                  theme.palette.mode === "dark"
-                    ? "rgba(255, 255, 255, 0.1)"
-                    : "rgba(0, 0, 0, 0.04)",
+                backgroundColor: "rgba(0, 0, 0, 0.04)",
               },
               cursor: "pointer",
             }}
@@ -160,10 +155,7 @@ const Header = ({
               borderColor: "text.primary",
               mb: 1,
               "&:hover": {
-                backgroundColor:
-                  theme.palette.mode === "dark"
-                    ? "rgba(255, 255, 255, 0.1)"
-                    : "rgba(0, 0, 0, 0.04)",
+                backgroundColor: "rgba(0, 0, 0, 0.04)",
                 borderColor: "text.primary",
               },
             }}
@@ -194,15 +186,9 @@ const Header = ({
                   ? {
                       mb: 1,
                       borderRadius: 1,
-                      backgroundColor:
-                        theme.palette.mode === "dark"
-                          ? "rgba(255, 255, 255, 0.2)"
-                          : "rgba(0, 0, 0, 0.08)",
+                      backgroundColor: "rgba(0, 0, 0, 0.08)",
                       "&:hover": {
-                        backgroundColor:
-                          theme.palette.mode === "dark"
-                            ? "rgba(255, 255, 255, 0.3)"
-                            : "rgba(0, 0, 0, 0.12)",
+                        backgroundColor: "rgba(0, 0, 0, 0.12)",
                       },
                       cursor: "pointer",
                     }
@@ -210,10 +196,7 @@ const Header = ({
                       mb: 1,
                       borderRadius: 1,
                       "&:hover": {
-                        backgroundColor:
-                          theme.palette.mode === "dark"
-                            ? "rgba(255, 255, 255, 0.1)"
-                            : "rgba(0, 0, 0, 0.04)",
+                        backgroundColor: "rgba(0, 0, 0, 0.04)",
                       },
                       cursor: "pointer",
                     }
@@ -354,7 +337,7 @@ const Header = ({
                   Profile
                 </Button>
                 <Button
-                  startIcon={<AccountCircle />}
+                  startIcon={<SettingsIcon />}
                   sx={{
                     color: "text.primary",
                     "&:hover": {
@@ -417,10 +400,7 @@ const Header = ({
             backgroundColor: "background.paper",
             color: "text.primary",
             width: 250,
-            boxShadow:
-              theme.palette.mode === "dark"
-                ? "-2px 0 5px rgba(0,0,0,0.5)"
-                : "-2px 0 5px rgba(0,0,0,0.3)",
+            boxShadow: "-2px 0 5px rgba(0,0,0,0.3)",
           },
         }}
         transitionDuration={{ enter: 300, exit: 300 }}>

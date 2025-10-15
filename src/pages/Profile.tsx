@@ -8,6 +8,7 @@ import {
   Divider,
   Card,
   CardContent,
+  IconButton,
 } from "@mui/material";
 import {
   AccountCircle,
@@ -15,6 +16,7 @@ import {
   Phone,
   LocationOn,
   HomeWork,
+  Settings as SettingsIcon,
 } from "@mui/icons-material";
 
 const Profile = ({
@@ -94,7 +96,7 @@ const Profile = ({
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", py: 4 }}>
+    <Box sx={{ minHeight: "100vh", py: 4, position: "relative" }}>
       <Box sx={{ maxWidth: 1200, mx: "auto", px: 2 }}>
         <Box
           sx={{
@@ -362,6 +364,38 @@ const Profile = ({
           </Box>
         </Box>
       </Box>
+
+      {/* Fixed Settings Icon */}
+      <IconButton
+        onClick={() => {
+          // Navigate to settings page
+          window.location.hash = "#/settings";
+          window.location.reload();
+        }}
+        sx={{
+          position: "fixed",
+          bottom: { xs: 16, sm: 24 },
+          right: { xs: 16, sm: 24 },
+          backgroundColor: "background.paper",
+          color: "primary.main",
+          width: { xs: 48, sm: 56 },
+          height: { xs: 48, sm: 56 },
+          borderRadius: "50%",
+          boxShadow: 3,
+          zIndex: 1000,
+          transition: "all 0.2s ease-in-out",
+          "&:hover": {
+            backgroundColor: "background.paper",
+            transform: "scale(1.1)",
+            boxShadow: 6,
+          },
+          "&:active": {
+            transform: "scale(1.05)",
+          },
+          cursor: "pointer",
+        }}>
+        <SettingsIcon sx={{ fontSize: { xs: 24, sm: 28 } }} />
+      </IconButton>
     </Box>
   );
 };
