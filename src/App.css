@@ -1,0 +1,44 @@
+/* Custom styles for the real estate template */
+
+/* Ensure proper spacing for sections */
+.section-padding {
+  padding: 4rem 0;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(90deg, #1976d2, #2e7d32);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Property card hover effect */
+.property-card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .responsive-padding {
+    padding: 0 1rem;
+  }
+}
+
+/* Custom button styles */
+.btn-primary {
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #1565c0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
